@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Try It Now - DeepDetect System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa 0%, #f7cac9 60%, #a1c4fd 100%);
+        }
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #0078d7 0%, #43cea2 100%);
+            padding: 0 32px;
+            height: 68px;
+            box-shadow: 0 4px 16px rgba(67,206,162,0.10);
+        }
+        .navbar-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 28px;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.08rem;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-links a:hover, .navbar-links a.active {
+            background: #fff;
+            color: #0078d7;
+        }
+        main {
+            max-width: 500px;
+            margin: 48px auto 0 auto;
+            padding: 0 18px;
+        }
+        .try-section {
+            background: linear-gradient(135deg, #fff 60%, #e6e6fa 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(161,196,253,0.13);
+            padding: 48px 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .try-icon {
+            font-size: 54px;
+            color: #0078d7;
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;
+        }
+        @keyframes iconPop {
+            0%   { transform: scale(1) rotate(0deg);}
+            60%  { transform: scale(1.18) rotate(-8deg);}
+            100% { transform: scale(1.08) rotate(8deg);}
+        }
+        .try-title {
+            color: #0078d7;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+        }
+        .try-desc {
+            font-size: 1.18rem;
+            color: #333;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+        .upload-form input[type="file"] {
+            display: block;
+            margin: 0 auto 18px auto;
+            font-size: 1rem;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1.5px solid #a1c4fd;
+            background: #fff;
+            width: 80%;
+        }
+        .analyze-btn {
+            background: linear-gradient(90deg, #43cea2 0%, #0078d7 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .analyze-btn:hover {
+            background: linear-gradient(90deg, #0078d7 0%, #43cea2 100%);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .result-box {
+            margin-top: 24px;
+            padding: 18px;
+            background: linear-gradient(135deg, #e6e6fa 0%, #a1c4fd 100%);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(161,196,253,0.12);
+            color: #185a9d;
+            font-size: 1.1rem;
+            font-weight: 600;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        /* Animated background bubbles for extra style */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.13;
+            animation: bubbleMove 6s infinite alternate;
+            z-index: 0;
+        }
+        .bubble1 { width: 80px; height: 80px; background: #a1c4fd; top: -30px; left: -30px; animation-delay: 0s;}
+        .bubble2 { width: 60px; height: 60px; background: #f7cac9; bottom: -20px; right: -20px; animation-delay: 2s;}
+        .bubble3 { width: 40px; height: 40px; background: #e6e6fa; top: 60px; right: -20px; animation-delay: 1s;}
+        .preview-img, .preview-video {
+            max-width: 180px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .preview-video {
+            max-width: 220px;
+        }
+        .reset-btn {
+            background: #eee;
+            color: #333;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .reset-btn:hover {
+            background: #d1e7fd;
+        }
+        .progress-bar-container {
+            width: 100%;
+            background: #eee;
+            border-radius: 8px;
+            height: 8px;
+            margin-top: 8px;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 8px;
+            background: #0078d7;
+            border-radius: 8px;
+            transition: width 0.2s;
+        }
+        .hidden {
+            display: none;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #185a9d;
+            font-size: 1rem;
+            background: linear-gradient(90deg, #e6e6fa 0%, #a1c4fd 100%);
+            margin-top: 48px;
+        }
+        @media (max-width: 700px) {
+            main {
+                padding: 0 8px;
+            }
+            .try-section {
+                padding: 32px 12px;
+            }
+            .try-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stylish Navbar -->
+    <header>
+        <div class="navbar-container">
+            <span class="navbar-title">DeepDetect System</span>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" id="loginLink">Login</a>
+                <a href="#" id="logoutLink" style="display:none;">Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="try-section">
+            <div class="bubble bubble1"></div>
+            <div class="bubble bubble2"></div>
+            <div class="bubble bubble3"></div>
+            <span class="try-icon"><i class="fas fa-play-circle"></i></span>
+            <div class="try-title">Try It Now</div>
+            <div class="try-desc">
+                Experience our DeepDetect System in demo mode.<br>
+                Upload your image or video and see instant results powered by AI!
+            </div>
+            <form id="uploadForm" class="upload-form" style="display:flex; flex-direction:column; gap:18px;">
+                <label for="fileInput" style="font-size:1.1rem;">Upload Image or Video:</label>
+                <input type="file" id="fileInput" accept="image/*,video/*" required>
+                <div id="preview" style="margin-bottom:12px; text-align:center;"></div>
+                <button type="submit" class="analyze-btn"><i class="fas fa-search"></i> Analyze</button>
+                <button type="button" id="resetBtn" class="reset-btn">Reset</button>
+            </form>
+            <div id="progress" class="hidden" style="margin:18px 0; text-align:center;">
+                <span id="progressText">Analyzing...</span>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+            </div>
+            <div id="result" class="result-box" style="display:none;"></div>
+        </section>
+    </main>
+    <footer>
+        &copy; 2025 DeepDetect System. All rights reserved.
+    </footer>
+    <script>
+    const API_BASE = 'http://127.0.0.1:8000/api/v1';
+    const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+    const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
+
+    function clearAuthAndRedirect(message) {
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('authUser');
+        localStorage.removeItem('sessionStartedAt');
+        localStorage.removeItem('lastActivityAt');
+        if (message) {
+            alert(message);
+        }
+        window.location.href = 'login.html';
+    }
+
+    function markActivity() {
+        localStorage.setItem('lastActivityAt', String(Date.now()));
+    }
+
+    function isSessionExpired() {
+        const startedAt = Number(localStorage.getItem('sessionStartedAt') || 0);
+        const lastActivityAt = Number(localStorage.getItem('lastActivityAt') || 0);
+        const now = Date.now();
+
+        if (!startedAt || !lastActivityAt) {
+            return true;
+        }
+
+        if ((now - startedAt) > SESSION_TIMEOUT_MS) {
+            return true;
+        }
+
+        if ((now - lastActivityAt) > INACTIVITY_TIMEOUT_MS) {
+            return true;
+        }
+
+        return false;
+    }
+
+    async function refreshAccessToken() {
+        const refreshToken = localStorage.getItem('refreshToken');
+        if (!refreshToken) {
+            return false;
+        }
+
+        const response = await fetch(`${API_BASE}/auth/refresh/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ refresh: refreshToken })
+        });
+
+        if (!response.ok) {
+            return false;
+        }
+
+        const data = await response.json();
+        if (!data.access) {
+            return false;
+        }
+
+        localStorage.setItem('accessToken', data.access);
+        if (data.refresh) {
+            localStorage.setItem('refreshToken', data.refresh);
+        }
+        markActivity();
+        return true;
+    }
+
+    async function authorizedFetch(url, options) {
+        const accessToken = localStorage.getItem('accessToken');
+        const headers = options && options.headers ? { ...options.headers } : {};
+        headers.Authorization = `Bearer ${accessToken}`;
+
+        let response = await fetch(url, {
+            ...options,
+            headers
+        });
+
+        if (response.status !== 401) {
+            return response;
+        }
+
+        const refreshed = await refreshAccessToken();
+        if (!refreshed) {
+            clearAuthAndRedirect('Session expired. Please login again.');
+            return response;
+        }
+
+        const retryHeaders = options && options.headers ? { ...options.headers } : {};
+        retryHeaders.Authorization = `Bearer ${localStorage.getItem('accessToken')}`;
+        response = await fetch(url, {
+            ...options,
+            headers: retryHeaders
+        });
+
+        return response;
+    }
+
+    // Only allow access if logged in with token
+    if (!localStorage.getItem('accessToken')) {
+        window.location.href = 'login.html';
+    }
+
+    if (isSessionExpired()) {
+        clearAuthAndRedirect('Session timeout. Please login again.');
+    }
+
+    ['click', 'keydown', 'mousemove', 'scroll', 'touchstart'].forEach((eventName) => {
+        window.addEventListener(eventName, markActivity, { passive: true });
+    });
+
+    setInterval(() => {
+        if (isSessionExpired()) {
+            clearAuthAndRedirect('Session timeout. Please login again.');
+        }
+    }, 30000);
+
+    // Navbar login/logout logic
+    document.addEventListener('DOMContentLoaded', function() {
+        var loginLink = document.getElementById('loginLink');
+        var logoutLink = document.getElementById('logoutLink');
+        if(loginLink && logoutLink) {
+            if(localStorage.getItem('accessToken')) {
+                loginLink.style.display = 'none';
+                logoutLink.style.display = 'inline-block';
+            } else {
+                loginLink.style.display = 'inline-block';
+                logoutLink.style.display = 'none';
+            }
+            logoutLink.onclick = function() {
+                clearAuthAndRedirect('Logged out successfully.');
+            };
+        }
+    });
+
+    // Preview uploaded file
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const preview = document.getElementById('preview');
+        preview.innerHTML = '';
+        if (file) {
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.className = 'preview-img';
+                preview.appendChild(img);
+            } else if (file.type.startsWith('video/')) {
+                const video = document.createElement('video');
+                video.src = URL.createObjectURL(file);
+                video.controls = true;
+                video.className = 'preview-video';
+                preview.appendChild(video);
+            }
+        }
+    });
+
+    // Form submit logic with progress bar and API result
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const fileInput = document.getElementById('fileInput');
+        const file = fileInput.files[0];
+        if (!file) {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').innerHTML = "<span style='color:#d9534f;'>Please select a file first.</span>";
+            return;
+        }
+
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('result').textContent = '';
+        document.getElementById('progress').classList.remove('hidden');
+
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        progressBar.style.width = '0%';
+        progressText.textContent = 'Analyzing...';
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const API_ENDPOINT = `${API_BASE}/detect/`;
+        markActivity();
+
+        const interval = setInterval(() => {
+            if (progress < 90) {
+                progress += 10;
+            }
+            progressBar.style.width = progress + '%';
+        }, 180);
+
+        authorizedFetch(API_ENDPOINT, {
+            method: 'POST',
+            body: formData
+        })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Detection failed.');
+                }
+
+                clearInterval(interval);
+                progressBar.style.width = '100%';
+                document.getElementById('progress').classList.add('hidden');
+
+                const isFake = data.verdict === 'FAKE';
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('result').innerHTML = isFake
+                    ? "<span style='color:#d9534f;font-weight:bold;'>Fake</span>"
+                    : "<span style='color:#43cea2;font-weight:bold;'>Real</span>";
+            })
+            .catch((error) => {
+                clearInterval(interval);
+                document.getElementById('progress').classList.add('hidden');
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('result').innerHTML = `<span style='color:#d9534f;'>${error.message}</span>`;
+            });
+    });
+
+    // Reset button logic
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        document.getElementById('uploadForm').reset();
+        document.getElementById('preview').innerHTML = '';
+        document.getElementById('result').textContent = '';
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('progress').classList.add('hidden');
+        document.getElementById('progressBar').style.width = '0%';
+    });
+    </script>
+</body>
+</html>

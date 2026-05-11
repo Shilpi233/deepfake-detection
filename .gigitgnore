@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+db.sqlite3
+deepfake-backend/db.sqlite3
+*.log
+.DS_Store
+*.onnx
+deepfake-backend/models/

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - DeepDetect System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa 0%, #f7cac9 60%, #a1c4fd 100%);
+        }
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #0078d7 0%, #43cea2 100%);
+            padding: 0 32px;
+            height: 68px;
+            box-shadow: 0 4px 16px rgba(67,206,162,0.10);
+        }
+        .navbar-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 28px;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.08rem;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-links a:hover, .navbar-links a.active {
+            background: #fff;
+            color: #0078d7;
+        }
+        main {
+            max-width: 900px;
+            margin: 48px auto 0 auto;
+            padding: 0 18px;
+        }
+        .about-section {
+            background: linear-gradient(135deg, #fff 60%, #e6e6fa 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(161,196,253,0.13);
+            padding: 48px 32px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .about-icon {
+            font-size: 54px;
+            color: #0078d7;
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;
+        }
+        @keyframes iconPop {
+            0%   { transform: scale(1) rotate(0deg);}
+            60%  { transform: scale(1.18) rotate(-8deg);}
+            100% { transform: scale(1.08) rotate(8deg);}
+        }
+        .about-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0078d7;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+        }
+        .about-desc {
+            font-size: 1.18rem;
+            color: #333;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+        .about-note {
+            font-size: 1.08rem;
+            color: #185a9d;
+            background: #e6e6fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 0 auto 18px auto;
+            max-width: 600px;
+            display: inline-block;
+        }
+        .about-list {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.08rem;
+            color: #333;
+            line-height: 1.7;
+            padding-left: 22px;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #185a9d;
+            font-size: 1rem;
+            background: linear-gradient(90deg, #e6e6fa 0%, #a1c4fd 100%);
+            margin-top: 48px;
+        }
+        @media (max-width: 900px) {
+            main {
+                padding: 0 8px;
+            }
+            .about-section {
+                padding: 32px 12px;
+            }
+            .about-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stylish Navbar -->
+    <header>
+        <div class="navbar-container">
+            <span class="navbar-title">DeepDetect System</span>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="about-section">
+            <span class="about-icon"><i class="fas fa-user-shield"></i></span>
+            <div class="about-title">About DeepDetect System</div>
+            <div class="about-desc">
+                DeepDetect System is a modern web application designed to help users detect deep fakes in images and videos. Our platform uses advanced AI algorithms to analyze media and provide instant feedback, making it easy for everyone to verify authenticity.
+            </div>
+            <div class="about-note">
+                <strong>Note:</strong> This demo uses simulated results. For real-world detection, integration with a backend AI model is required.
+            </div>
+            <ul class="about-list">
+                <li><strong>What are Deep Fakes?</strong> Deep fakes are synthetic media where a person in an image or video is replaced with someone else's likeness using artificial intelligence.</li>
+                <li><strong>Why Detect Deep Fakes?</strong> Deep fakes can be used for entertainment, but also pose risks such as misinformation and identity theft.</li>
+                <li><strong>Our Mission:</strong> To empower users with fast, secure, and reliable deep fake detection tools.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        &copy; 2025 DeepDetect System. All rights reserved.
+    </footer>
+</body>
+</html>

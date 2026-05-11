@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DeepDetect System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #cbcbf2 0%, #d19291 60%, #a1c4fd 100%);
+        }
+        /* Navbar */
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #377bb2 0%, #43cea2 100%);
+            padding: 0 32px;
+            height: 68px;
+            box-shadow: 0 4px 16px rgba(67,206,162,0.10);
+        }
+        .navbar-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 28px;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.08rem;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-links a:hover, .navbar-links a.active {
+            background: #fff;
+            color: #0078d7;
+        }
+        /* Main content */
+        main {
+            max-width: 1100px;
+            margin: 48px auto 0 auto;
+            padding: 0 18px;
+        }
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #fff 60%, #e6e6fa 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(161,196,253,0.13);
+            padding: 48px 32px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0078d7;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            text-align: left;
+        }
+        .hero-desc {
+            font-size: 1.18rem;
+            color: #333;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+        .hero-btn {
+            background: linear-gradient(90deg, #43cea2 0%, #0078d7 100%);
+            color: oklch(100% 0.00011 271.152);
+            border: none;
+            padding: 14px 38px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            cursor: pointer;
+            margin-right: 18px;
+        }
+        .hero-btn:hover {
+            background: linear-gradient(90deg, #0078d7 0%, #43cea2 100%);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        /* How it works */
+        .how-section {
+            background: linear-gradient(135deg, #fff 60%, #e6e6fa 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(161,196,253,0.13);
+            padding: 36px 32px;
+            margin-top: 40px;
+        }
+        .how-title {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #185a9d;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .how-section ol {
+            font-size: 1.08rem;
+            color: #333;
+            max-width: 700px;
+            margin: 0 auto;
+            padding-left: 22px;
+            line-height: 1.7;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #185a9d;
+            font-size: 1rem;
+            background: linear-gradient(90deg, #e6e6fa 0%, #a1c4fd 100%);
+            margin-top: 48px;
+        }
+        /* Report Section */
+        .report-section {
+            background: linear-gradient(135deg, #fff 80%, #e6e6fa 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(67,206,162,0.13);
+            padding: 40px 32px;
+            max-width: 1200px; /* Increased length */
+            margin: 48px auto 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .report-section .report-icon {
+            font-size: 42px;
+            color: #d9534f;
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;
+        }
+        .report-section .report-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #d9534f;
+            margin-bottom: 12px;
+        }
+        .report-section .report-desc {
+            font-size: 1.08rem;
+            color: #333;
+            margin-bottom: 18px;
+        }
+        .report-section form {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+        .report-section textarea {
+            width: 100%;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1.08rem;
+            margin-bottom: 16px;
+            border: 1.5px solid #a1c4fd;
+        }
+        .report-section button[type="submit"] {
+            background: #d9534f;
+            width: 100%;
+        }
+        .report-section #reportThanks {
+            display: none;
+            margin-top: 18px;
+            color: #43cea2;
+            font-weight: 600;
+        }
+        /* Responsive */
+        @media (max-width: 900px) {
+            .navbar-container {
+                flex-direction: column;
+                align-items: flex-start;
+                height: auto;
+                padding: 12px 8px;
+            }
+            .navbar-title {
+                font-size: 1.3rem;
+                margin-bottom: 8px;
+                text-align: left;
+            }
+            .navbar-links {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+            .navbar-links a {
+                font-size: 1rem;
+                padding: 6px 0;
+            }
+            .about-section {
+                padding: 32px 12px;
+            }
+            .about-title {
+                font-size: 1.5rem;
+            }
+            .hero-section {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .hero-btn {
+                width: 100%;
+                margin: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stylish Navbar -->
+    <header>
+        <div class="navbar-container">
+            <div style="display: flex; align-items: center;">
+                <img src="DeepDetect-logo.jpg" alt="Logo" style="width:100px; height:100px; border-radius:18px; margin-right:22px; object-fit:cover; box-shadow:0 2px 12px rgba(67,206,162,0.13);">
+                <span class="navbar-title">DeepDetect System</span>
+            </div>
+            <nav class="navbar-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section hero-btn-row" style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start;">
+            <div style="flex:1;">
+                <div class="hero-title">Welcome to DeepDetect System</div>
+                <div class="hero-desc">
+                    Detect deep fakes in images and videos instantly.<br>
+                    Fast, secure, and powered by AI for everyone.
+                </div>
+                <div style="display: flex; align-items: center; margin-top:32px;">
+                    <a href="tryitnow.html" class="hero-btn" style="margin-left:0;"><i class="fas fa-play"></i> Get Started</a>
+                </div>
+            </div>
+            <img src="OIP.jpg" alt="DeepDetect System" style="width:220px; height:auto; border-radius:18px; margin-left:32px; box-shadow:0 4px 16px rgba(67,206,162,0.10);">
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-section" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between;">
+            <div style="flex:1; min-width:220px;">
+                <div class="how-icon" style="font-size:48px; color:#0078d7; margin-bottom:10px; display:block; text-align:center; animation:iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="how-title">
+                    How It Works
+                </div>
+                <ol>
+                    <li>Register or login to your account.</li>
+                    <li>Upload an image or video for analysis.</li>
+                    <li>Receive instant feedback and confidence score.</li>
+                    <li>Review results and take action as needed.</li>
+                </ol>
+                <div style="text-align:center; margin-top:32px;">
+                    <a href="features.html" class="hero-btn" style="display:inline-block; margin:0 auto;">
+                        <i class="fas fa-rocket"></i> Explore Features
+                    </a>
+                </div>
+            </div>
+            <div style="flex:1; min-width:220px; display:flex; justify-content:flex-end;">
+                <img src="gettyimages-2175581755-2048x2048.jpg" alt="How DeepDetect Works" style="max-width:320px; border-radius:18px; box-shadow:0 4px 16px rgba(67,206,162,0.10);">
+            </div>
+        </section>
+
+        <!-- Add this inside your result section after analysis -->
+        <div id="explainable-result" style="display:none; margin-top:24px; text-align:center;">
+            <img src="sample-highlight.jpg" alt="Manipulated Region" style="max-width:320px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.10);">
+            <div style="margin-top:12px; color:#185a9d; font-size:1.08rem;">
+                <strong>Explanation:</strong> The highlighted area shows where our AI detected possible manipulation in the image.
+            </div>
+        </div>
+
+        <!-- Learn About Deepfakes Section -->
+        <section class="about-section" style="
+            background: linear-gradient(135deg, #fff 80%, #e6e6fa 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(67,206,162,0.13);
+            padding: 40px 32px;
+            max-width: 1200px; /* Increased length */
+            margin: 48px auto 48px auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        ">
+            <span class="about-icon" style="font-size:48px; color:#43cea2; margin-bottom:10px; display:block; animation:iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;">
+                <i class="fas fa-graduation-cap"></i>
+            </span>
+            <div class="about-title" style="color:#185a9d; font-size:2rem; font-weight:700; margin-bottom:18px;">
+                Learn About Deepfakes
+            </div>
+            <div class="about-desc" style="font-size:1.12rem; color:#333;">
+                <ul style="text-align:left; max-width:900px; margin:0 auto; padding-left:18px;">
+                    <li>What are deepfakes? <a href="https://en.wikipedia.org/wiki/Deepfake" target="_blank">Read more</a></li>
+                    <li>How to spot a fake image or video?</li>
+                    <li>Why is deepfake detection important?</li>
+                    <li>Watch our <a href="#">video tutorial</a> on digital literacy.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Report Suspicious Media Section (now placed after Learn About Deepfakes) -->
+        <section class="report-section" style="
+            background: linear-gradient(135deg, #fff 80%, #e6e6fa 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(67,206,162,0.13);
+            padding: 40px 32px;
+            max-width: 1200px; /* Increased length */
+            margin: 48px auto 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        ">
+            <span class="report-icon" style="font-size:42px; color:#d9534f; margin-bottom:18px; display:inline-block; animation:iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;">
+                <i class="fas fa-flag"></i>
+            </span>
+            <div class="report-title" style="font-size:1.35rem; font-weight:600; color:#d9534f; margin-bottom:12px;">
+                Report Suspicious Media
+            </div>
+            <div class="report-desc" style="font-size:1.08rem; color:#333; margin-bottom:18px;">
+                If you find any image or video suspicious, help us improve by reporting it. Your feedback helps us keep DeepDetect System safe and reliable.
+            </div>
+            <form id="reportFormSection" style="width:100%; margin-bottom:18px;">
+                <textarea placeholder="Describe why you think this media is suspicious..." style="width:100%; border-radius:8px; padding:12px; font-size:1.08rem; margin-bottom:16px; border:1.5px solid #a1c4fd;"></textarea>
+                <button type="submit" class="hero-btn" style="background:#d9534f; width:100%;"><i class="fas fa-paper-plane"></i> Submit Report</button>
+            </form>
+            <div id="reportThanks" style="display:none; margin-top:18px; color:#43cea2; font-weight:600;">
+                Thank you for your report! Our team will review it soon.
+            </div>
+        </section>
+
+        <!-- Privacy Mode Toggle -->
+        <label style="display:flex; align-items:center; margin-top:24px;">
+            <input type="checkbox" id="privacyMode" style="margin-right:8px;">
+            <span style="font-size:1.08rem; color:#185a9d;">Privacy Mode (process files only in browser)</span>
+        </label>
+    </main>
+
+    <footer>
+        &copy; 2025 DeepDetect System. All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById('reportBtn').onclick = function() {
+            document.getElementById('reportForm').style.display = 'block';
+        };
+        document.getElementById('reportFormSection').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('reportThanks').style.display = 'block';
+            this.reset();
+            setTimeout(function(){
+                document.getElementById('reportThanks').style.display = 'none';
+            }, 4000);
+        };
+    </script>
+</body>
+</html>

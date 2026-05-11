@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Features - DeepDetect System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e6e6fa 0%, #f7cac9 60%, #a1c4fd 100%);
+        }
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, #0078d7 0%, #43cea2 100%);
+            padding: 0 32px;
+            height: 68px;
+            box-shadow: 0 4px 16px rgba(67,206,162,0.10);
+        }
+        .navbar-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 28px;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 1.08rem;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-links a:hover, .navbar-links a.active {
+            background: #fff;
+            color: #0078d7;
+        }
+        main {
+            max-width: 1100px;
+            margin: 48px auto 0 auto;
+            padding: 0 18px;
+        }
+        .features-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0078d7;
+            margin-bottom: 32px;
+            letter-spacing: 2px;
+        }
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+        }
+        .features-card {
+            background: linear-gradient(135deg, #f7cac9 0%, #a1c4fd 100%);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(161,196,253,0.18), 0 2px 8px rgba(247,202,201,0.10);
+            padding: 36px 28px 28px 28px;
+            text-align: center;
+            min-width: 220px;
+            max-width: 260px;
+            flex: 1 1 220px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .features-card:hover {
+            transform: scale(1.06) rotate(-2deg);
+            box-shadow: 0 16px 48px rgba(161,196,253,0.28), 0 8px 32px rgba(247,202,201,0.18);
+        }
+        .feature-icon {
+            font-size: 44px;
+            color: #0078d7;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: iconPop 1.2s cubic-bezier(.68,-0.55,.27,1.55) infinite alternate;
+        }
+        @keyframes iconPop {
+            0%   { transform: scale(1) rotate(0deg);}
+            60%  { transform: scale(1.18) rotate(-8deg);}
+            100% { transform: scale(1.08) rotate(8deg);}
+        }
+        .features-card h3 {
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: #0078d7;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .features-card p {
+            font-size: 1.08rem;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+        .features-desc {
+            text-align: center;
+            font-size: 1.18rem;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: #185a9d;
+            font-size: 1rem;
+            background: linear-gradient(90deg, #e6e6fa 0%, #a1c4fd 100%);
+            margin-top: 48px;
+        }
+        @media (max-width: 900px) {
+            main {
+                padding: 0 8px;
+            }
+            .features-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .features-card {
+                max-width: 90vw;
+            }
+            .features-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stylish Navbar -->
+    <header>
+        <div class="navbar-container">
+            <span class="navbar-title">DeepDetect System</span>
+            <nav class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="features.html" class="active">Features</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="features-title">Key Features</div>
+        <div class="features-desc">
+            Discover the powerful features of Deep Detect System that make deep fake detection easy, fast, and reliable for everyone.
+        </div>
+        <div class="features-grid">
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-upload"></i></span>
+                <h3>Upload Media</h3>
+                <p>Upload images or videos for instant analysis and detection.</p>
+            </div>
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-robot"></i></span>
+                <h3>AI Detection</h3>
+                <p>Advanced artificial intelligence algorithms provide confidence scores for authenticity.</p>
+            </div>
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-gauge-high"></i></span>
+                <h3>Dashboard</h3>
+                <p>Modern, responsive dashboard for easy result viewing on any device.</p>
+            </div>
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-vial"></i></span>
+                <h3>Demo Mode</h3>
+                <p>Try out the system with simulated results for a quick experience.</p>
+            </div>
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                <h3>Security</h3>
+                <p>Your data is protected with secure upload and analysis processes.</p>
+            </div>
+            <div class="features-card">
+                <span class="feature-icon"><i class="fa-solid fa-clock"></i></span>
+                <h3>Instant Results</h3>
+                <p>Get feedback and detection results within seconds of upload.</p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        &copy; 2025 DeepDetect System. All rights reserved.
+    </footer>
+</body>
+</html>
